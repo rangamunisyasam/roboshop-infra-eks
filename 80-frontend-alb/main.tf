@@ -10,7 +10,7 @@ resource "aws_lb" "frontend_alb" {
 
   tags = merge(
     {
-        Name = "${var.project}-${var.environment}-frontend"
+      Name = "${var.project}-${var.environment}-frontend"
     },
     local.common_tags
   )
@@ -39,18 +39,18 @@ resource "aws_lb_target_group" "frontend" {
   port     = 80
   protocol = "HTTP"
   # if this is VM target group, then target_type should be instance. if target_type is IP pods will come and register here
-  target_type = "ip"
-  vpc_id   = local.vpc_id
+  target_type          = "ip"
+  vpc_id               = local.vpc_id
   deregistration_delay = 60
 
   health_check {
-    healthy_threshold = 2
-    interval = 10
-    matcher = "200-299"
-    path = "/"
-    port = 80
-    protocol = "HTTP"
-    timeout = 2
+    healthy_threshold   = 2
+    interval            = 10
+    matcher             = "200-299"
+    path                = "/"
+    port                = 80
+    protocol            = "HTTP"
+    timeout             = 2
     unhealthy_threshold = 3
   }
 }
@@ -77,7 +77,7 @@ resource "aws_route53_record" "www" {
   zone_id = var.zone_id
   name    = "*.${var.domain_name}"
   type    = "A"
-  
+
   # load balancer details
   alias {
     name                   = aws_lb.frontend_alb.dns_name

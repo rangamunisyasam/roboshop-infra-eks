@@ -1,15 +1,15 @@
 variable "project" {
-    default = "roboshop"
+  default = "roboshop"
 }
 
 variable "environment" {
-    default = "dev"
+  default = "dev"
 }
 
 variable "zone_id" {
-    default = "Z05013202FKF0ZL12WAOP"
+  default = "Z05013202FKF0ZL12WAOP"
 }
 
 variable "domain_name" {
-    default = "daws88s.online"
+  default = "daws88s.online"
 }
